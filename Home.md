@@ -1,1 +1,6 @@
-Welcome to the driveboard wiki!
+Driveboard Manual
+=================
+
+* Setup
+  * [Lasersaur Setup]
+  * [OptiMill Setup]
