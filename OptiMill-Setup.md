@@ -1,4 +1,6 @@
 
+![Optimill BF20](other/optimill/bf20.jpg)
+
 The OptiMill is a CNC-converted manual milling machine with the following hardware:
 
 * Optimum BF20L
@@ -11,6 +13,8 @@ The OptiMill is a CNC-converted manual milling machine with the following hardwa
 
 
 
+Milling Hardware Configuration
+==============================
 
 supplier
 ---------
@@ -18,8 +22,8 @@ supplier
 - http://www.damencnc.com
 
 
-HOWTO
------
+Delta VFD Configuration
+-----------------------
 - Spindel top speed 01.00:300; 01.01:300 (18k RPMs)
 - Spindel accel/decel 01.09:2.0; 01.10:2.0
 - Spindel setting 02.00:1; 04.13:5.0
@@ -31,21 +35,20 @@ HOWTO
 
 ISSUES
 ------
-
-- split tools into passes, info (tool, feedrate, rpms, bbox)
-- retract should stop at machine origin
-
-- jogs need a pause in between (or plenty of overlap)
-- gcode_reader: segmentize long lines so pause works well
-- model machine base
-- perfectly calibrate steps
-- spindle overwrite
-- feedrate overwrite
+- next
+  - split tools into passes, info (tool, feedrate, rpms, bbox)
+  - retract should stop at machine origin
+- eventually
+  - jogs need a pause in between (or plenty of overlap)
+  - gcode_reader: segmentize long lines so pause works well
+  - model machine base
+  - perfectly calibrate steps
+  - spindle overwrite
+  - feedrate overwrite
 
 
 TYPICAL SESSION
 ---------------
-
 - power up
 - homing
 - setup work piece
@@ -74,12 +77,3 @@ GCODE
 - no coordinate systems
 - no tools, tools stop
 
-
-BUGS
-----
-
-- offset/retract
-  - move, set offset
-  - move
-  - retract
-  - issue: echos back wrong pos
