@@ -2,5 +2,5 @@ Driveboard Manual
 =================
 
 * Setup
-  * [Lasersaur Setup]
-  * [OptiMill Setup]
+  * [[Lasersaur Setup]]
+  * [[OptiMill Setup]]
