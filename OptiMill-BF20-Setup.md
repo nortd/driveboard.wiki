@@ -49,11 +49,11 @@ Port for connecting to the computer running DriveboardApp.
 
 For milling operation, the board runs on three power sources and keeps them opto-isolated from each other: 24V for the stepper drivers, 5V for the sensor wiring, and 5V from the USB line for the MCU and core logic.
 
-Alternative power setups require certain jumper default traces to be cut. This allows for a different voltage between steppers and valves.
+Alternative power setups require certain jumper default traces to be cut. This allows for a different voltage between steppers and coolant.
 
 - Stepper power - 24V - barrel 5.5/2.1mm, 3A (or 75% of summed stepper motor setting)
 - Sensor power - 5V - barrel 5.5/2.1mm, 100mA
-- Valve power - barrel 5.5/2.1mm, 100mA (optional, do not connect without cutting trace)
+- Coolant power - barrel 5.5/2.1mm, 100mA (optional, do not connect without cutting trace)
 
 
 ### Stepper Drivers
@@ -139,7 +139,7 @@ The board can directly drive a load up to 48V and 1A.
 - MIST, RJ45
 - FLOOD, RJ45
 
-![cat5 wiring](img/cat5-wiring-air.png)
+![cat5 wiring](img/cat5-wiring-inter.png)
 
 | pin# | color | valve  |
 | :----: | :----: | :----:|
