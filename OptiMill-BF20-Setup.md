@@ -20,7 +20,7 @@ Hardware
 
 ### Delta VFD Configuration
 
-The [Delta VFD](other/optimill/VFD-E.pdf) has to be configured for the [TeknoMotor](other/optimill/TeknoMotorHandbook.pdf). Based on the [this configuration guide](TeknoMotorConfigManual.pdf) the relevant settings are:
+The [Delta VFD](other/optimill/VFD-E.pdf) has to be configured for the [TeknoMotor](other/optimill/TeknoMotorHandbook.pdf). Based on the [this configuration guide](other/optimill/TeknoMotorConfigManual.pdf) the relevant settings are:
 
 - Spindel top speed 01.00:300; 01.01:300 (18k RPMs)
 - Spindel accel/decel 01.09:2.0; 01.10:2.0
