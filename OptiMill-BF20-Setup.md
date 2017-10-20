@@ -47,18 +47,18 @@ Port for connecting to the computer running DriveboardApp.
 
 ### Power
 
-The default configuration requires the board to be powered by one external PSU for the stepper drivers. In addition the board draws 5V from the USB line, and 5V from the laser PSU. Former is for the MCU and core logic, and latter for the opto-isolated wiring.
+For milling operation, the board runs on three power sources and keeps them opto-isolated from each other: 24V for the stepper drivers, 5V for the sensor wiring, and 5V from the USB line for the MCU and core logic.
 
-Alternative power setups require certain jumper default traces to be cut. This allows for a different voltage between steppers and valves. And also allows for an external 5V PSU instead of using the 5Vs from the laser PSU.
+Alternative power setups require certain jumper default traces to be cut. This allows for a different voltage between steppers and valves.
 
 - Stepper power - 24V - barrel 5.5/2.1mm, 3A (or 75% of summed stepper motor setting)
-- Sensor power - 5V - barrel 5.5/2.1mm, 100mA (optional, do not connect without cutting trace)
+- Sensor power - 5V - barrel 5.5/2.1mm, 100mA
 - Valve power - barrel 5.5/2.1mm, 100mA (optional, do not connect without cutting trace)
 
 
 ### Stepper Drivers
 
-The board comes with three M542H stepper drivers (z-axis ready). These are usually preconfigured for the stepper motors used in the Lasersaur. Since stepper motors have been changing quite a bit make sure to double-check the correct current setting (dip switches between terminals).
+The board comes with three M542H stepper drivers. Make sure to double-check the correct current setting (dip switches between terminals) to match the stepper motors you have.
 
 - DRIVER_X, 12-pin header (top)
 - DRIVER_Y, 12-pin header (middle)
@@ -67,11 +67,8 @@ The board comes with three M542H stepper drivers (z-axis ready). These are usual
 
 ### Interlocks
 
-These are the inputs for the limit, door, and chiller switches. Switches are expected to be normally closed (NC). When triggered they should disconnect the loop. The point of the RJ45 jacks is to use ethernet patch cables for external wiring: Flexible Cat5 or Cat6 shielded (FTP, STP, or SFTP) patch cables with 26 AWG. Polarity does not matter.
+These are the inputs for the axis limit switches. Switches are expected to be normally closed (NC). When triggered they should disconnect the loop. The point of the RJ45 jacks is to use ethernet patch cables for external wiring: Flexible Cat5 or Cat6 shielded (FTP, STP, or SFTP) patch cables with 26 AWG. Polarity does not matter.
 
-- CHILLER - RJ45
-- DOOR1 - RJ45
-- DOOR2 - RJ45
 - X1 - RJ45
 - X2 - RJ45
 - Y1 - RJ45
@@ -92,17 +89,16 @@ These are the inputs for the limit, door, and chiller switches. Switches are exp
 | pin-7 | brown-white | - |
 | pin-8 | brown | - |
 
-**Chiller Note:**  Pin-1 and pin-2 are usually designated as H1 and H3 (polarity is irelevant).
 
-### Laser Control
+### Spindle Control
 
-The control wire connects to the control port of the laser PSU. The typical pins are `| 5V | TH | TL | WP | GND | IN |` and all but TH need to connected as follows. **NOTE:** This is different from previous boards!!!
+The control wire connects to the VFD of the spindle motor.
 
- - LASER, RJ45
+ - SPINDLE, RJ45
 
 ![cat5 wiring](img/cat5-wiring-laser.png)
 
-| pin# | color | laser PSU  |
+| pin# | color | spindle VFD  |
 | :----: | :----: | :----:|
 | pin-1 | orange-white | 5V |
 | pin-2 | orange | WP |
@@ -136,12 +132,12 @@ Stepper motors are all driven by energizing two sets of coils. A and A' is one s
 | pin-8 | brown | B |
 
 
-### Valve Control
+### Coolant Control
 
-Electronically speaking the e-valves are solenoids. Polarity does not matter. While Lasersaur typically uses these to switch compressed air and gas assist either of them can also be used to switch various other peripherials up to 48V and 1A.
+The board can directly drive a load up to 48V and 1A.
 
-- AIR, RJ45
-- AUX, RJ45
+- MIST, RJ45
+- FLOOD, RJ45
 
 ![cat5 wiring](img/cat5-wiring-air.png)
 
