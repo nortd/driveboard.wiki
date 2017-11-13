@@ -139,7 +139,7 @@ The board can directly drive a load up to 48V and 1A.
 - MIST, RJ45
 - FLOOD, RJ45
 
-![cat5 wiring](img/cat5-wiring-inter.png)
+![cat5 wiring](img/cat5-wiring-air.png)
 
 | pin# | color | valve  |
 | :----: | :----: | :----:|
@@ -190,6 +190,8 @@ Development Notes
   - split tools into passes, info (tool, feedrate, rpms, bbox)
   - retract should stop at machine origin
 - eventually
+  - coolant pump control
+  - spindle control with TL line
   - jogs need a pause in between (or plenty of overlap)
   - gcode_reader: segmentize long lines so pause works well
   - model machine base
