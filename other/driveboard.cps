@@ -6,13 +6,13 @@
 
   $Revision: 41369 65a1f6cb57e3c7389dc895ea10958fc2f7947b0d $
   $Date: 2017-03-20 14:12:44 $
-
+  
   FORKID {154F7C00-6549-4c77-ADE0-79375FE5F2AA}
 */
 
 description = "Generic Driveboard";
 vendor = "Nortd Labs";
-vendorUrl = "http://driveboard.nortd.com";
+vendorUrl = "https://github.com/nortd/lasersaur/wiki/driveboard";
 legal = "Copyright (C) 2012-2016 by Autodesk, Inc.";
 certificationLevel = 2;
 minimumRevision = 24000;
@@ -39,7 +39,7 @@ allowedCircularPlanes = 0; // disallow circular motion
 properties = {
   writeMachine: true, // write machine
   writeTools: true, // writes the tools
-  useG28: true, // disable to avoid G28 output for safe machine retracts - when disabled you must manually ensure safe retracts
+  useG28: false, // disable to avoid G28 output for safe machine retracts - when disabled you must manually ensure safe retracts
   showSequenceNumbers: false, // show sequence numbers
   sequenceNumberStart: 10, // first sequence number
   sequenceNumberIncrement: 1, // increment for sequence numbers
@@ -225,14 +225,14 @@ function onSection() {
   var insertToolCall = isFirstSection() ||
     currentSection.getForceToolChange && currentSection.getForceToolChange() ||
     (tool.number != getPreviousSection().getTool().number);
-
+  
   var retracted = false; // specifies that the tool has been retracted to the safe plane
   var newWorkOffset = isFirstSection() ||
     (getPreviousSection().workOffset != currentSection.workOffset); // work offset changes
   var newWorkPlane = isFirstSection() ||
     !isSameDirection(getPreviousSection().getGlobalFinalToolAxis(), currentSection.getGlobalInitialToolAxis());
   if (insertToolCall || newWorkOffset || newWorkPlane) {
-
+    
     // stop spindle before retract during tool change
     if (insertToolCall && !isFirstSection()) {
       onCommand(COMMAND_STOP_SPINDLE);
@@ -248,7 +248,7 @@ function onSection() {
   }
 
   writeln("");
-
+  
   if (hasParameter("operation-comment")) {
     var comment = getParameter("operation-comment");
     if (comment) {
@@ -285,7 +285,7 @@ function onSection() {
       }
     }
   }
-
+  
   if (insertToolCall ||
       isFirstSection() ||
       (rpmFormat.areDifferent(tool.spindleRPM, sOutput.getCurrent())) ||
@@ -456,7 +456,7 @@ function onLinear5D(_x, _y, _z, _a, _b, _c, feed) {
 
 function onCircular(clockwise, cx, cy, cz, x, y, z, feed) {
   // one of X/Y and I/J are required and likewise
-
+  
   if (pendingRadiusCompensation >= 0) {
     error(localize("Radius compensation cannot be activated/deactivated for a circular move."));
     return;
@@ -568,3 +568,4 @@ function onClose() {
   writeBlock(mFormat.format(30)); // stop program, spindle stop, coolant off
   writeln("%");
 }
+
